@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-image: url('img/fundo2.png');
+            margin: 0;
+            /* tira margens padrão do navegador */
+            height: 150vh;
+            /* garante altura de 100% da tela */
+            background-size: cover;
+            /* cobre toda a tela */
+            background-position: center;
+            /* centraliza */
+            background-repeat: no-repeat;
+        }
+
+        .corb {
+            color: aliceblue;
+            text-align: center;
+        }
+
+        .div_msg {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #ffffff;
+            display: none;
+            /* começa escondida */
+            width: 40%;
+            /* 🔹 define a largura (pode ajustar: 50%, 40%, etc.) */
+            max-width: 500px;
+            /* 🔹 limite máximo em pixels */
+            text-align: center;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="corb">
+        <br><br>
+        <h1>Felps Evolution</h1><br><br>
+
+        <input id="ipt_con" type="text" placeholder="Digite um valor">
+        <select id="ipt_base">
+            <option value="decimal">Decimal</option>
+            <option value="binário">Binário</option>
+            <option value="octal">Octal</option>
+            <option value="hexadecimal">Hexadecimal</option>
+        </select><br><br>
+
+        <p>Caso você queira subtrair:</p><br>
+        <input id="ipt_soma" type="text" placeholder="Digite um valor">
+        <select id="ipt_bas22">
+            <option value="decimal1">Decimal</option>
+            <option value="binário2">Binário</option>
+            <option value="octal3">Octal</option>
+            <option value="hexadecimal4">Hexadecimal</option>
+        </select><br><br>
+
+        <h3>Converter para:</h3>
+        <input type="checkbox" id="converterDecimal"><label for="converterDecimal">Decimal</label><br>
+        <input type="checkbox" id="converterBinário"><label for="converterBinário">Binário</label><br>
+        <input type="checkbox" id="converterOctal"><label for="converterOctal">Octal</label><br>
+        <input type="checkbox" id="converterHexadecimal"><label for="converterHexadecimal">Hexadecimal</label><br><br>
+
+        <button onclick="Converter()">Converta agora!!!</button>
+        <button onclick="Subtrair()">Subtrair</button>
+
+        <div id="div_msg" class="div_msg"></div>
+    </div>
+
+    <script>
+        function Converter() {
+            var ax_num1 = (ipt_con.value.trim());
+            var ax_select = (ipt_base.value);
+            
+            var base = 10;
+            if (ax_select === "binário") base = 2;
+            else if (ax_select === "octal") base = 8;
+            else if (ax_select === "hexadecimal") base = 16;
+
+            var decimalValue = parseInt(ax_num1, base);
+
+            if (isNaN(decimalValue) || ax_num1 < 0 ) {
+                div_msg.innerHTML = `<p style="color:black;">⚠️ Não tente ganhar o Mundial sem jogar a Libertadores, <br><br>Insira um valor válido para a base escolhida!</p>`;
+                div_msg.style.display = "block";
+                return;
+            }
+
+            var outinp = `<h3 style="color:black;"> Resultados </h3>`;
+
+            if (converterDecimal.checked) {
+                outinp += `<p style="color:black;"> Seu time é Decimal: ${decimalValue}</p>`;
+            }
+            if (converterBinário.checked) {
+                outinp += `<p style="color:black;"> Seu time é Binário: ${decimalValue.toString(2)}</p>`;
+            }
+            if (converterOctal.checked) {
+                outinp += `<p style="color:black;"> Seu time é Octal: ${decimalValue.toString(8)}</p>`;
+            }
+            if (converterHexadecimal.checked) {
+                outinp += `<p style="color:black;"> Seu time é Hexadecimal: ${decimalValue.toString(16).toUpperCase()}</p>`;
+            }
+
+            div_msg.innerHTML = outinp + `<br><img src="img/neymar.jpg" alt="Imagem do resultado" width="200"><br><audio autoplay hidden>
+        <source src="som/neymar_som.mp3" type="audio/mpeg">
+    </audio>
+`;
+            div_msg.style.display = "block";
+        }
+
+        function Subtrair() {
+            var valor1 = ipt_con.value.trim();
+            var base1 = ipt_base.value;
+
+            var valor2 = ipt_soma.value.trim();
+            var base2 = ipt_bas22.value;
+
+            var b1 = 10, b2 = 10;
+            if (base1 === "binário") b1 = 2;
+            else if (base1 === "octal") b1 = 8;
+            else if (base1 === "hexadecimal") b1 = 16;
+
+            if (base2 === "binário2") b2 = 2;
+            else if (base2 === "octal3") b2 = 8;
+            else if (base2 === "hexadecimal4") b2 = 16;
+
+            var dec1 = parseInt(valor1, b1);
+            var dec2 = parseInt(valor2, b2);
+
+            if (isNaN(dec1) || isNaN(dec2)|| valor2 < 0) {
+                div_msg.innerHTML = `<p style="color:black;">⚠️ Chame o outro time para jogar<br><br> Um dos valores é inválido!</p>`;
+                div_msg.style.display = "block";
+                return;
+            }
+
+            var resultado = dec1 - dec2;
+
+            var outinp = `<h3 style="color:black;"> Resultado </h3>`;
+
+            if (converterDecimal.checked) {
+                outinp += `<p style="color:black;"> O resultado do jogo é Decimal: ${resultado}</p>`;
+            }
+            if (converterBinário.checked) {
+                outinp += `<p style="color:black;"> O resultado do jogo é Binário: ${resultado.toString(2)}</p>`;
+            }
+            if (converterOctal.checked) {
+                outinp += `<p style="color:black;"> O resultado do jogo é Octal: ${resultado.toString(8)}</p>`;
+            }
+            if (converterHexadecimal.checked) {
+                outinp += `<p style="color:black;"> O resultado do jogo é Hexadecimal: ${resultado.toString(16).toUpperCase()}</p>`;
+            }
+
+            div_msg.innerHTML = outinp + `<br><img src="img/neymar.jpg" alt="Imagem do resultado" width="200"> <br><audio autoplay hidden>
+        <source src="som/neymar_som.mp3" type="audio/mpeg">
+    </audio>
+`;
+            div_msg.style.display = "block";
+        }
+    </script>
+</body>
+
+</html>
